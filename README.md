@@ -3,18 +3,15 @@
 > Self-hosted webhook inspector — catch, inspect, and replay HTTP webhooks in real time
 
 ## What it does
-Spins up a local (or self-hosted) HTTP server that catches any incoming POST request, stores the headers and body, and displays them in a live web UI. Like `webhook.site` but self-hosted, with replay and filtering. Useful for debugging Stripe, GitHub, Twilio, or any webhook integration.
+Spins up a local HTTP server that catches any incoming POST request, stores the headers and body, and displays them in a live web UI. Like `webhook.site` but self-hosted, with replay and filtering. Useful for debugging Stripe, GitHub, Twilio, or any webhook integration.
 
 ## Quick Start
 ```bash
-npx webhookr               # start on port 4000
-# or install globally:
-npm install -g webhookr
-webhookr --port 4000
-
-# Expose to internet via tunnel:
-webhookr --tunnel          # uses localtunnel automatically
-# → https://random-name.loca.lt/hook/your-endpoint-id
+git clone https://github.com/MrHassan2027/Webhookr
+cd Webhookr
+npm install
+npm run dev
+# UI at http://localhost:3000 — webhooks arrive at http://localhost:4000/hook/<uuid>
 ```
 
 ## Features
@@ -24,8 +21,6 @@ webhookr --tunnel          # uses localtunnel automatically
 - Replay any captured request with one click
 - Filter by content-type, status, source IP
 - Export requests as cURL commands
-- Persistent storage (SQLite) across restarts
-- `--tunnel` flag auto-creates a public URL via `localtunnel`
 
 ## Tech Stack
 | Tool | Why |
